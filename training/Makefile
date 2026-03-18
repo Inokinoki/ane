@@ -16,7 +16,7 @@ train_large: train_large.m $(HEADERS_LARGE)
 train_large_ane: train_large_ane.m $(HEADERS_ANE)
 	$(CC) $(CFLAGS) -o $@ train_large_ane.m $(LDFLAGS) -framework Accelerate
 
-PROBES = test_weight_reload test_perf_stats test_qos_sweep test_ane_advanced
+PROBES = test_weight_reload test_perf_stats test_qos_sweep test_ane_advanced sram_probe_block
 
 test_rmsnorm_bwd: test_rmsnorm_bwd.m $(HEADERS_ANE)
 	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS) -framework Accelerate
@@ -36,13 +36,16 @@ test_qos_sweep: test_qos_sweep.m
 test_ane_advanced: test_ane_advanced.m
 	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS)
 
+sram_probe_block: ../sram_probe_block.m
+	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS)
+
 probes: $(PROBES)
 
 tokenize:
 	python3 tokenize.py
 
 clean:
-	rm -f train train_large train_large_ane $(PROBES) test_rmsnorm_bwd test_classifier
+	rm -f train train_large train_large_ane $(PROBES) test_rmsnorm_bwd test_classifier ../sram_probe_block
 
 .PHONY: clean tokenize probes
 
