@@ -37,7 +37,7 @@ test_ane_advanced: test_ane_advanced.m
 	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS)
 
 sram_probe_block: ../sram_probe_block.m
-	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS)
+	$(CC) $(CFLAGS) -o ../$@ $< $(LDFLAGS)
 
 probes: $(PROBES)
 
